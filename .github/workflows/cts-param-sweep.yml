@@ -1,0 +1,21 @@
+name: cts-param-sweep
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: cts-param-sweep
+        uses: ./.github/actions/ctsprobe
+      - name: upload
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cts-param-sweep-result
+          path: cts-out/cts_probe.json
+          retention-days: 3
+          if-no-files-found: warn
