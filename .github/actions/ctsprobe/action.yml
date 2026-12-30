@@ -1,0 +1,5 @@
+name: cts-param-sweep-probe
+description: bounded read-only GET probes with the job token
+runs:
+  using: node20
+  main: index.js
